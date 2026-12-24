@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b45">
+<title>CBD AI Customer Finder</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#102b45;--gold:#c9a45c;--bg:#f3f6f8;--ink:#172536;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#102b45,#1d496b);color:white;padding:22px 18px 25px}
+header h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#d9e4ed;font-size:13px}
+main{max-width:760px;margin:auto;padding:15px}
+.card{background:white;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 3px 15px #102b4510}
+h2{font-size:17px;margin:0 0 13px;color:var(--navy)}
+label{display:block;font-weight:650;font-size:13px;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dde5;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,.linkbtn{border:0;border-radius:10px;padding:12px 15px;font-weight:700;background:var(--navy);color:white;display:inline-block;text-decoration:none;text-align:center;cursor:pointer}
+button.gold{background:var(--gold);color:#172536}button.light{background:#eaf0f5;color:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.result{border:1px solid #e0e7ee;border-radius:12px;padding:13px;margin-top:10px}
+.pill{display:inline-block;background:#edf3f7;color:#24445f;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700;margin:3px 3px 3px 0}
+.score{color:#946c20;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>CBD AI Customer Finder</h1><p>Smart public-prospect discovery • UAE-wide • Free prospecting assistant</p></header>
+<main>
+<section class="card">
+<h2>1. Find potential customers</h2>
+<div class="grid">
+<div><label for="country">Target area</label><select id="country"><option>All UAE</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option></select></div>
+<div><label for="profession">Profession / role</label><input id="profession" placeholder="e.g. Doctor, Engineer, Manager"></div>
+<div><label for="industry">Industry</label><select id="industry"><option>Any industry</option><option>Healthcare</option><option>Banking & Finance</option><option>Engineering & Construction</option><option>IT & Technology</option><option>Education</option><option>Hospitality</option><option>Aviation</option><option>Retail</option><option>Government & Public Sector</option><option>Oil & Gas</option><option>Real Estate</option><option>Logistics</option></select></div>
+<div><label for="salary">Salary category (AED/month)</label><select id="salary"><option value="Any salary">Any salary</option><option value="Below AED 5,000">Below AED 5,000</option><option value="AED 5,000–7,999">AED 5,000–7,999</option><option value="AED 8,000–11,999">AED 8,000–11,999</option><option value="AED 12,000–19,999">AED 12,000–19,999</option><option value="AED 20,000+">AED 20,000+</option></select></div>
+<div><label for="company">Company (optional)</label><input id="company" placeholder="e.g. hospital or employer"></div>
+<div><label for="card">CBD card to target</label><select id="card"><option>Smart match all 3 cards</option><option>CBD ONE</option><option>CBD Super Saver</option><option>CBD Visa Infinite</option></select></div>
+</div>
+<div class="actions"><button onclick="findProspects()">Find public prospects</button><button class="light" onclick="resetForm()">Clear</button></div>
+<p class="small">Searches open public LinkedIn and web search results. Salary is a search filter, not verified personal salary data.</p>
+</section>
+<section class="card" id="results" style="display:none">
+<h2>2. Prospecting results</h2><div id="summary" class="small"></div><div id="resultList"></div>
+</section>
+<section class="card">
+<h2>3. CBD card matching guide</h2>
+<div class="result"><b>CBD ONE</b><p class="small">Consider for prospects interested in everyday cashback, partner offers and general lifestyle benefits. Confirm current eligibility and terms.</p></div>
+<div class="result"><b>CBD Super Saver</b><p class="small">Consider for prospects who value rewards on eligible everyday spending and monthly lifestyle benefits. Confirm current eligibility and terms.</p></div>
+<div class="result"><b>CBD Visa Infinite</b><p class="small">Consider for higher-income or frequent-travel prospects interested in lounge access, travel benefits, golf and premium lifestyle offers. Eligibility applies.</p></div>
+</section>
+<section class="card">
+<h2>4. WhatsApp enquiry message</h2>
+<label for="message">Message</label>
+<textarea id="message" rows="5">Hello, I’m contacting you regarding CBD Bank credit card options in the UAE. May I share the available benefits and check which card may suit your requirements? Eligibility and approval are subject to the bank’s criteria.</textarea>
+<div class="actions"><button class="gold" onclick="copyMessage()">Copy message</button><a class="linkbtn" href="https://wa.me/" target="_blank" rel="noopener">Open WhatsApp</a></div>
+<p id="copyStatus" class="small" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Responsible prospecting</h2>
+<p class="small">This app creates search links and helps organise prospect research. It does not access LinkedIn accounts, scrape profiles, verify salaries, confirm consent, or guarantee leads. Review public information manually, respect platform rules and privacy, and contact people only where permitted. Never enter customer Emirates ID, bank details, passwords or other sensitive data here.</p>
+</section>
+<footer>CBD AI Customer Finder • Independent prospecting assistant • Not an official CBD Bank app</footer>
+</main>
+<script>
+function val(id){return document.getElementById(id).value.trim()}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeQueries(){
+ const area=val('country'), role=val('profession'), industry=val('industry'), salary=val('salary'), company=val('company');
+ let bits=[]; if(role)bits.push('"'+role+'"'); if(industry!=='Any industry')bits.push('"'+industry+'"'); if(company)bits.push('"'+company+'"'); if(area!=='All UAE')bits.push('"'+area+'"'); else bits.push('"United Arab Emirates"');
+ if(salary!=='Any salary')bits.push('"'+salary+'"');
+ const core=bits.join(' ');
+ return [
+  {name:'LinkedIn public people search',url:'https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent(core),desc:'Search public professional profiles matching your filters.'},
+  {name:'LinkedIn public company search',url:'https://www.linkedin.com/search/results/companies/?keywords='+encodeURIComponent(company||industry+' '+area),desc:'Find employers and company pages to research.'},
+  {name:'Google-indexed LinkedIn profiles',url:'https://www.google.com/search?q='+encodeURIComponent('site:linkedin.com/in '+core),desc:'Find publicly indexed LinkedIn profile pages.'},
+  {name:'UAE company and employer search',url:'https://www.google.com/search?q='+encodeURIComponent((company||industry)+' companies '+area+' UAE official website'),desc:'Identify relevant employers and verify company information.'}
+ ];
+}
+function findProspects(){
+ const role=val('profession'), industry=val('industry'), company=val('company'), salary=val('salary'), card=val('card');
+ const queries=makeQueries();
+ const product=card==='Smart match all 3 cards'?(salary==='AED 20,000+'?'CBD Visa Infinite; also compare CBD ONE and CBD Super Saver':'Compare CBD ONE and CBD Super Saver; consider Visa Infinite where premium benefits and eligibility fit'):card;
+ document.getElementById('results').style.display='block';
+ document.getElementById('summary').innerHTML='Filters: <b>'+esc(val('country'))+'</b> · '+esc(role||'Any profession')+' · '+esc(industry)+' · '+esc(salary)+' · Card focus: '+esc(product)+'.<br><span class="score">Smart match suggestion:</span> '+esc(product)+'. This is a prospecting suggestion, not an eligibility decision.';
+ document.getElementById('resultList').innerHTML=queries.map(q=>'<div class="result"><b>'+esc(q.name)+'</b><p class="small">'+esc(q.desc)+'</p><a class="linkbtn" href="'+q.url+'" target="_blank" rel="noopener">Open search ↗</a></div>').join('');
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+function resetForm(){['profession','company'].forEach(id=>document.getElementById(id).value='');['country','industry','salary','card'].forEach(id=>document.getElementById(id).selectedIndex=0);document.getElementById('results').style.display='none'}
+async function copyMessage(){const t=val('message');try{await navigator.clipboard.writeText(t);document.getElementById('copyStatus').textContent='Message copied.'}catch(e){document.getElementById('message').select();document.getElementById('copyStatus').textContent='Select and copy the message manually.'}}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
